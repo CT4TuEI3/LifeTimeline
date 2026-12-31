@@ -6,8 +6,8 @@
 .modal textarea{resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:10px;font:inherit;font-weight:400;width:100%}.modal{max-height:95vh;overflow:auto}.event-cell{display:flex;align-items:center;gap:4px}.comment-indicator{width:26px;height:26px;color:var(--muted);flex-shrink:0}
 
 /* Memory map: one quiet time axis, visual marks and progressive disclosure. */
-:root{--map-paper:#fbfaf7;--map-line:#dcd8d0;--map-guide:#eae6de;--map-ink:#77746d;--map-card:#fffefa;--map-shadow:0 10px 36px #45403119}
-:root[data-theme=dark]{--map-paper:#1b1e23;--map-line:#424751;--map-guide:#2a2d35;--map-ink:#a4a9b3;--map-card:#272a31;--map-shadow:0 12px 32px #0006}
+:root{--map-paper:#fbfaf7;--map-line:#dcd8d0;--map-guide:#eae6de;--map-year-guide:#dcd6cc;--map-ink:#77746d;--map-card:#fffefa;--map-shadow:0 10px 36px #45403119}
+:root[data-theme=dark]{--map-paper:#1b1e23;--map-line:#424751;--map-guide:#2a2d35;--map-year-guide:#454951;--map-ink:#a4a9b3;--map-card:#272a31;--map-shadow:0 12px 32px #0006}
 .memory-map{box-shadow:none;border-color:var(--border);border-radius:14px}
 .map-toolbar{padding:13px 17px;border-bottom:1px solid var(--border)}
 .map-toolbar .period>span{font-weight:500;color:var(--text);letter-spacing:-.15px}
@@ -18,7 +18,7 @@
 .map-plane{position:relative;isolation:isolate}
 .map-horizon{stroke:var(--map-line);stroke-width:1}
 .map-tick{stroke:var(--map-line);stroke-width:1}
-.map-guide{stroke:var(--map-guide);stroke-width:1;stroke-dasharray:1 7}
+.map-guide{stroke:var(--map-guide);stroke-width:1;stroke-dasharray:1 7}.map-year-guide{stroke:var(--map-year-guide);stroke-width:1;opacity:.85}
 .map-tick-text{font-size:12px;fill:var(--map-ink);font-weight:500;text-transform:capitalize}
 .map-today-line{stroke:var(--accent);stroke-width:1;stroke-dasharray:2 6;opacity:.5}
 .map-today-label{fill:var(--accent);font-weight:500;font-size:10px}

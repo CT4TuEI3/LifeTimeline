@@ -17,11 +17,11 @@ describe('domain',()=>{
 })
 
 describe('memory map',()=>{
- it('stacks equal-date events around the axis without hiding any',()=>{
+ it('stacks equal-date events downward without hiding any',()=>{
   const events=Array.from({length:5},()=>make('2025-01-03'))
   const marks=mapMarks(events,day('2025-01-01'),10,500)
   expect(marks).toHaveLength(5)
-  expect(marks.map(m=>m.lane)).toEqual([0,-1,1,-2,2])
+  expect(marks.map(m=>m.lane)).toEqual([0,1,2,3,4])
   expect(new Set(marks.map(m=>m.left)).size).toBe(1)
  })
  it('keeps interval geometry proportional and includes only visible dates',()=>{

@@ -77,3 +77,19 @@ test('memory map reveals details without persistent titles, supports navigation 
  await page.keyboard.press('Escape')
  await expect(card).toHaveCount(0)
 })
+
+test('timeline stacks every mark below the top axis and draws year boundaries', async({page})=>{
+ await page.goto('/')
+ await page.getByRole('button',{name:'Вся жизнь',exact:true}).click()
+ const geometry=await page.locator('.map-plane svg').evaluate(svg=>{
+  const axis=Number(svg.querySelector('.map-horizon')?.getAttribute('y1'))
+  const marks=Array.from(svg.querySelectorAll('.map-dot,.map-interval')).map(e=>Number(e.getAttribute(e.tagName==='circle'?'cy':'y1')))
+  const guides=Array.from(svg.querySelectorAll('.map-year-guide')).map(e=>({from:Number(e.getAttribute('y1')),to:Number(e.getAttribute('y2'))}))
+  return {axis,marks,guides}
+ })
+ expect(geometry.axis).toBe(50)
+ expect(geometry.marks.length).toBeGreaterThan(0)
+ expect(geometry.marks.every(y=>y>geometry.axis)).toBe(true)
+ expect(geometry.guides.length).toBeGreaterThan(0)
+ expect(geometry.guides.every(g=>g.from===geometry.axis&&g.to>g.from)).toBe(true)
+})

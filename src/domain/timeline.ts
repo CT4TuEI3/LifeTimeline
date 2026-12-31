@@ -14,7 +14,7 @@ export function lanes(events:LifeEvent[],gapDays=0,minWidthDays=0,pointWidthDays
 }
 
 // Pack visual footprints, not labels. Dates remain on the horizontal axis;
-// vertical lanes only prevent collisions and are balanced around the axis.
+// vertical lanes prevent collisions and stack downward from the time axis.
 export type MapMark={event:LifeEvent;start:number;end:number;left:number;right:number;lane:number}
 export function mapMarks(events:LifeEvent[],start:number,span:number,width:number,spacing=22):MapMark[]{
  const px=width/span, radius=spacing/2, until=start+span
@@ -32,7 +32,7 @@ export function mapMarks(events:LifeEvent[],start:number,span:number,width:numbe
   let i=ends.findIndex(end=>end<=left)
   if(i<0)i=ends.length
   ends[i]=right
-  item.lane=i===0?0:i%2===1?-(i+1)/2:i/2
+  item.lane=i
  }
  return items
 }
