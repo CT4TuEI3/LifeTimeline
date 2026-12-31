@@ -1,8 +1,8 @@
 export type Category={id:string;name:string;color:string;icon:string}
-type Base={id:string;title:string;categoryId:string;createdAt:string;updatedAt:string}
+type Base={id:string;title:string;comment?:string;categoryId:string;createdAt:string;updatedAt:string}
 export type LifeEvent=Base & ({type:'point';date:string}|{type:'interval';startDate:string;endDate:string|null})
 export type Project={schemaVersion:1;id:string;name:string;createdAt:string;updatedAt:string;categories:Category[];events:LifeEvent[]}
-export type Draft={title:string;categoryId:string;type:'point'|'interval';start:string;end:string;ongoing:boolean}
+export type Draft={title:string;comment?:string;categoryId:string;type:'point'|'interval';start:string;end:string;ongoing:boolean}
 export const uid=():string=>crypto.randomUUID?.()??Math.random().toString(36).slice(2)+Date.now()
 export const now=()=>new Date().toISOString()
 export const DAY=86400000
@@ -30,10 +30,10 @@ export function empty():Project {return {schemaVersion:1,id:uid(),name:'Моя �
 export function eventFrom(d:Draft,id=uid(),createdAt=now()):LifeEvent {
  if(!d.title.trim()||!validDate(d.start)||!d.categoryId)throw Error('Укажите название, категорию и корректную дату.')
  if(d.type==='interval'&&!d.ongoing&&(!validDate(d.end)||d.end<d.start))throw Error('Дата окончания не может быть раньше начала.')
- const b={id,title:d.title.trim(),categoryId:d.categoryId,createdAt,updatedAt:now()}
+ const b={id,title:d.title.trim(),comment:d.comment??'',categoryId:d.categoryId,createdAt,updatedAt:now()}
  return d.type==='point'?{...b,type:'point',date:d.start}:{...b,type:'interval',startDate:d.start,endDate:d.ongoing?null:d.end}
 }
-export const toDraft=(e:LifeEvent):Draft=>({title:e.title,categoryId:e.categoryId,type:e.type,start:startOf(e),end:endOf(e)??'',ongoing:e.type==='interval'&&e.endDate===null})
+export const toDraft=(e:LifeEvent):Draft=>({title:e.title,comment:e.comment??'',categoryId:e.categoryId,type:e.type,start:startOf(e),end:endOf(e)??'',ongoing:e.type==='interval'&&e.endDate===null})
 export function demo():Project {
  const p=empty(), y=new Date().getFullYear(), date=(s:string)=>y+'-'+s
  const rows:[string,string,string,string?][]=[
@@ -61,6 +61,6 @@ export function validate(v:unknown):Project {
  const ids=new Set<string>()
  for(const c of p.categories){if(!c||typeof c.id!=='string'||!c.id||ids.has(c.id)||typeof c.name!=='string'||!c.name.trim()||typeof c.icon!=='string'||!/^#[0-9a-f]{6}$/i.test(c.color))throw Error('Некорректная категория.');ids.add(c.id)}
  const seen=new Set<string>()
- for(const e of p.events){if(!e||typeof e.id!=='string'||seen.has(e.id)||typeof e.title!=='string'||!e.title.trim()||!ids.has(e.categoryId)||typeof e.createdAt!=='string'||typeof e.updatedAt!=='string')throw Error('Некорректное событие.');seen.add(e.id);if(e.type==='point'){if(!validDate(e.date))throw Error('Некорректная дата.')}else if(e.type==='interval'){if(!validDate(e.startDate)||(e.endDate!==null&&(!validDate(e.endDate)||e.endDate<e.startDate)))throw Error('Некорректный интервал.')}else throw Error('Неизвестный тип события.')}
+ for(const e of p.events){if(!e||typeof e.id!=='string'||seen.has(e.id)||typeof e.title!=='string'||!e.title.trim()||(e.comment!==undefined&&typeof e.comment!=='string')||!ids.has(e.categoryId)||typeof e.createdAt!=='string'||typeof e.updatedAt!=='string')throw Error('Некорректное событие.');seen.add(e.id);if(e.type==='point'){if(!validDate(e.date))throw Error('Некорректная дата.')}else if(e.type==='interval'){if(!validDate(e.startDate)||(e.endDate!==null&&(!validDate(e.endDate)||e.endDate<e.startDate)))throw Error('Некорректный интервал.')}else throw Error('Неизвестный тип события.')}
  return p
 }
